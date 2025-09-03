@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASHOKKUMAR G</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #62caf3 0%, #4f99e9f4 100%);
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float-shape 20s infinite linear;
+        }
+
+        .shape:nth-child(1) {
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0s;
+            animation-duration: 25s;
+        }
+
+        .shape:nth-child(2) {
+            left: 20%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 2s;
+            animation-duration: 30s;
+        }
+
+        .shape:nth-child(3) {
+            left: 35%;
+            width: 100px;
+            height: 100px;
+            animation-delay: 4s;
+            animation-duration: 20s;
+        }
+
+        .shape:nth-child(4) {
+            left: 50%;
+            width: 70px;
+            height: 70px;
+            animation-delay: 6s;
+            animation-duration: 35s;
+        }
+
+        .shape:nth-child(5) {
+            left: 70%;
+            width: 90px;
+            height: 90px;
+            animation-delay: 8s;
+            animation-duration: 28s;
+        }
+
+        .shape:nth-child(6) {
+            left: 85%;
+            width: 50px;
+            height: 50px;
+            animation-delay: 10s;
+            animation-duration: 22s;
+        }
+
+        @keyframes float-shape {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Main content */
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .section-title {
+            position: absolute;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: rgb(3, 35, 65);
+            text-shadow: 2px 2px 4px rgba(138, 122, 122, 0.514);
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        /* Home Section */
+        #home .container {
+            justify-content: space-between;
+        }
+
+        .home-content {
+            flex: 1;
+            color: rgb(0, 0, 0);
+        }
+
+        .home-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .typing-text {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            height: 2rem;
+            color: #6f2736;
+            font-weight: bold;
+            text-shadow: #333;
+        }
+
+        .contact-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: rgb(0, 0, 0);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(73, 57, 215);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* About Section */
+        #about {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .about-content {
+            flex: 1;
+            color: rgb(0, 0, 0);
+        }
+
+        .about-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .cv-btn {
+            background: #667eea;
+            color: rgb(0, 0, 0);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .cv-btn:hover {
+            background: #5a67d8;
+        }
+
+        /* Projects Section */
+        #projects .container {
+            flex-direction: column;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(0, 0, 0);
+            font-size: 1.2rem;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+            color: rgb(7, 7, 7);
+        }
+
+        .project-info h3 {
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .read-more-btn, .github-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .read-more-btn {
+            background: #667eea;
+            color: rgb(255, 255, 255);
+        }
+
+        .github-btn {
+            background: #333;
+            color: rgb(255, 253, 253);
+        }
+
+        .read-more-btn:hover, .github-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: rgb(0, 0, 0);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-item h3 {
+            margin-bottom: 1rem;
+            color: #7c0404;
+        }
+
+        /* Work With Me Section */
+        #contact {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .work-with-me-content {
+            text-align: center;
+            color: rgb(0, 0, 0);
+            max-width: 800px;
+        }
+
+        .work-with-me-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #650505;
+            padding-left: 45%;
+            padding-top: 30px;
+        }
+
+        .work-with-me-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            padding-left: 45%;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            align-items:center;
+            padding-left: 50%;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            
+        
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .large-social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .large-social-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .large-social-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .large-social-links .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            #home .container {
+                flex-direction: column-reverse;
+            }
+
+            .profile-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">ASHOKKUMAR G</div>
+        <nav>
+            <ul>
+                <li><a href="#home" onclick="scrollToSection('home')">Home</a></li>
+                <li><a href="#about" onclick="scrollToSection('about')">About Me</a></li>
+                <li><a href="#projects" onclick="scrollToSection('projects')">Projects</a></li>
+                <li><a href="#skills" onclick="scrollToSection('skills')">Skills</a></li>
+                <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="section-title"></div>
+            <div class="container">
+                <div class="home-content">
+                    <h1>Hi, I'm ASHOKKUMAR G</h1>
+                    <div class="typing-text" id="typing-text"></div>
+                    <p>Aspiring IT professional passionate about full-stack development and problem-solving.<br> Skilled in Java, Spring Boot, MySQL, and modern web technologies.<br> Focused on building secure, efficient, and user-friendly applications.</p>
+                    <button class="contact-btn" onclick="scrollToSection('contact')">Contact Me</button>
+                </div>
+                <img src="ak.JPG" alt="Profile" class="profile-image">
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="section-title">About Me</div>
+            <div class="container">
+                <img src="boy1.png" alt="About Me" class="profile-image">
+                <div class="about-content">
+                    <p>I’m Ashok Kumar, an aspiring IT professional passionate about full-stack development and problem-solving. I specialize in Java, Spring Boot, MySQL, and modern web technologies, focusing on building secure and user-friendly applications.</p>
+                    <p>Beyond coding, I love exploring new technologies, learning about cloud computing and cybersecurity, and creating projects that make a real impact. My goal is to continuously grow as a developer and deliver innovative digital solutions.</p>
+                     <button class="cv-btn" onclick="downloadCV()">Download CV</button>
+                        <!-- Download CV Button -->
+
+
+                     <script>
+                        function downloadCV() {
+    // Path to your resume PDF (place your PDF in the same directory or provide full path)
+                         const pdfPath = 'Ashokkumar G. Resume.pdf';  // Change this to your file name
+
+    // Create a temporary link element
+                          const a = document.createElement('a');
+                           a.href = pdfPath;
+                           a.download = 'Ashokkumar G. Resume.pdf';  // Suggested filename for download
+                           document.body.appendChild(a);
+                           a.click();
+                        document.body.removeChild(a);
+                        }
+                     </script>
+                     </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="section-title">Projects</div>
+            <div class="container">
+                <div class="projects-grid">
+
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="images.png" alt="Ads blocker" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+
+                        <div class="project-info">
+                            <h3>Ads Blocker</h3>
+                            <p class="project-description short">An Ads blocker extenstion built with JavaScriptand chrome extention API..</p>
+                            <p class="project-description full" style="display: none;">The Ad Blocker Extension improves browsing by blocking ads, pop-ups, and tracking scripts in real time. It speeds up page loading, saves data, and enhances privacy. Users can easily manage settings and whitelist preferred websites for a customized experience.</p>
+                            <div class="project-links">
+                                <button class="read-more-btn" onclick="toggleDescription(this)">Read More</button>
+                                <button class="github-btn" onclick="window.open('https://github.com/AK23IT3/Ads-Block.git', '_blank')">GitHub</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="project 2.jpg" alt="Medicare hub" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="project-info">
+                            <h3>Medicare hub</h3>
+                            <p class="project-description short">medicare hub realtime token booking system and prescription analysis..</p>
+                            <p class="project-description full" style="display: none;">The **Hospital & Pharma Scanner Web App** helps users search hospitals/doctors, book appointments, and make online payments. It includes an OCR-based prescription scanner to extract medicine details and provides links to trusted platforms like Google, 1mg, and Amazon. This system saves time, reduces overcrowding, and ensures easy access to healthcare services.</p>
+                            <div class="project-links">
+                                <button class="read-more-btn" onclick="toggleDescription(this)">Read More</button>
+                                <button class="github-btn" onclick="window.open('https://github.com/AK23IT3/medicare-hub.git', '_blank')">GitHub</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="dash.png" alt="Medicare hub" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="project-info">
+                            <h3>Food Review Analyzer Dashboard</h3>
+                            <p class="project-description short">A beautiful food review dashboard with represting customer reviews...</p>
+                            <p class="project-description full" style="display: none;">An interactive web app built with Dash and Plotly to analyze customer reviews of local foods. Features dynamic charts for satisfaction scores and user-friendly visualizations. Designed with Bootstrap for responsive and engaging UI.</p>
+                            <div class="project-links">
+                                <button class="read-more-btn" onclick="toggleDescription(this)">Read More</button>
+                                <button class="github-btn" onclick="window.open('https://github.com/AK23IT3/customer-review-food-representation.git', '_blank')">GitHub</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="section-title">Skills</div>
+            <div class="container">
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <h3>Frontend Development</h3>
+                        <p>React.js, HTML, CSS, JavaScript</p>
+                    </div>
+                    <div class="skill-item">
+                        <h3>Backend Development</h3>
+                        <p>Node.js, Express.js, java,JavaScript, RESTful APIs</p>
+                    </div>
+                    <div class="skill-item">
+                        <h3>Database</h3>
+                        <p>MongoDB,  MySQL, Oracle</p>
+                    </div>
+                    <div class="skill-item">
+                        <h3>Tools & Technologies</h3>
+                        <p>Git & github, Docker, vscode ,eclipse</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="section-title">Work With Me</div>
+            <div class="container">
+                <div class="work-with-me-content">
+                    <h2>Connect with Me</h2>
+                    <p>Have a question, an idea, or just want to say hello? I’d love to hear from you!
+                      Feel free to reach out through email or connect with me on social media — let’s create something amazing together.</p>
+                    
+                    <div class="cta-buttons">
+                        <a href="#about" class="cta-btn" onclick="scrollToSection('about')">Learn More About Me</a>
+                    </div>
+
+                    <div class="large-social-links">
+                        <a href="https://www.linkedin.com/in/ashokkumar-g?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">
+                            <span class="icon">💼</span>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/AK23IT3" target="_blank">
+                            <span class="icon">💻</span>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="ashokkumar230504@gmail.com">
+                            <span class="icon">📧</span>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Ashokkumar G. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Typing animation
+        const texts = ["Full Stack Developer", "Web Designer", "Problem Solver", "Creative Thinker"];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeText() {
+            const currentText = texts[textIndex];
+            const typingElement = document.getElementById('typing-text');
+
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentText.length) {
+                setTimeout(() => isDeleting = true, 1000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+            }
+
+            setTimeout(typeText, isDeleting ? 50 : 100);
+        }
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Toggle project description
+        function toggleDescription(button) {
+            const card = button.closest('.project-card');
+            const shortDesc = card.querySelector('.project-description.short');
+            const fullDesc = card.querySelector('.project-description.full');
+            
+            if (shortDesc.style.display !== 'none') {
+                shortDesc.style.display = 'none';
+                fullDesc.style.display = 'block';
+                button.textContent = 'Show Less';
+            } else {
+                shortDesc.style.display = 'block';
+                fullDesc.style.display = 'none';
+                button.textContent = 'Read More';
+            }
+        }
+
+        // Download CV
+        
+
+        // Submit form - removed as no longer needed
+
+        // Start typing animation when page loads
+        document.addEventListener('DOMContentLoaded', typeText);
+    </script>
+</body>
+</html>
